@@ -7,8 +7,11 @@ import boto3
 import argparse
 from datetime import datetime, timedelta
 
+
 def find_idle_instances(ec2_client, cw_client, cpu_threshold=5.0, days=7):
-    instances = ec2_client.describe_instances(Filters=[{'Name': 'instance-state-name', 'Values': ['running']}])
+    instances = ec2_client.describe_instances(
+        Filters=[{'Name': 'instance-state-name', 'Values': ['running']}]
+    )
     idle = []
     end = datetime.utcnow()
     start = end - timedelta(days=days)
@@ -32,6 +35,7 @@ def find_idle_instances(ec2_client, cw_client, cpu_threshold=5.0, days=7):
                     print(f"Idle instance: {instance_id} (avg CPU: {avg_cpu:.2f}%)")
     return idle
 
+
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument('--dry-run', action='store_true', default=True)
@@ -52,6 +56,7 @@ def main():
     else:
         ec2.stop_instances(InstanceIds=idle)
         print(f"Stopped {len(idle)} instances.")
+
 
 if __name__ == '__main__':
     main()

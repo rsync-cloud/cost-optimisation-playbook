@@ -1,10 +1,11 @@
 #!/usr/bin/env python3
 """
-AWS Cost Analysis - retrieves current month's unblended cost per service.
+AWS Cost Analysis – retrieves current month's unblended cost per service.
 Requires boto3 and appropriate IAM permissions (ce:GetCostAndUsage).
 """
 import boto3
 from datetime import datetime
+
 
 def main():
     ce = boto3.client('ce')
@@ -26,6 +27,7 @@ def main():
         print(f"{service:<40}{amount:>12.2f}")
     print('-' * 52)
     print(f"{'TOTAL':<40}{total:>12.2f}")
+
 
 if __name__ == '__main__':
     main()

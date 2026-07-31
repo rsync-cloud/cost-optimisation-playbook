@@ -1,19 +1,14 @@
-# Example: Schedule non‑production EC2 instances to stop at night
-# This is a template - adjust as needed.
+# Example: Use a null_resource to represent scheduling logic.
+# In a real module, you would attach this to an actual autoscaling group.
 variable "environment" {
-  type = string
+  type    = string
+  default = "dev"
 }
 
-resource "aws_autoscaling_schedule" "night_stop" {
-  count                  = var.environment != "prod" ? 1 : 0
-  scheduled_action_name  = "stop-at-night"
-  autoscaling_group_name = aws_autoscaling_group.example.name
-  recurrence             = "0 20 * * *"
-  min_size               = 0
-  max_size               = 0
-  desired_capacity       = 0
-}
+resource "null_resource" "night_stop" {
+  count = var.environment != "prod" ? 1 : 0
 
-resource "aws_autoscaling_group" "example" {
-  # placeholder
+  triggers = {
+    action = "stop-at-night"
+  }
 }
