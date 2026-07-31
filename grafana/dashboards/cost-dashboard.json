@@ -1,0 +1,15 @@
+{
+  "title": "AWS Cost Overview",
+  "panels": [
+    {
+      "type": "stat",
+      "title": "Current Month Cost",
+      "targets": [
+        {
+          "expr": "aws_cost_total{}",
+          "format": "currencyUSD"
+        }
+      ]
+    }
+  ]
+}
